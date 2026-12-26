@@ -1,0 +1,43 @@
+context:
+  version: "2.0.0"
+
+package:
+  name: snowflake-id
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/snowflake_id/snowflake_id-${{ version }}.tar.gz
+  sha256: abdf9422db55d801cc856ee07c54360574fa6143e57b7e3a06c8806fdc70c86a
+
+build:
+  noarch: python
+  script: python -m pip install . -vv
+  number: 0
+
+requirements:
+  host:
+    - pdm-backend
+    - python ${{ python_min }}.*
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      imports:
+        - snowflake
+      pip_check: true
+
+about:
+  homepage: https://github.com/vd2org/snowflake
+  summary: 'The Snowflake generator done right.'
+  license: MIT
+  license_file: LICENSE
+  repository: https://github.com/vd2org/snowflake
+
+extra:
+  recipe-maintainers:
+    - m-rossi
