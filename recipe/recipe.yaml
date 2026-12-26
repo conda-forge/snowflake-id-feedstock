@@ -16,9 +16,9 @@ build:
 
 requirements:
   host:
-    - pdm-backend
     - python ${{ python_min }}.*
     - pip
+    - uv-build >=0.14.0,<0.15
   run:
     - python >=${{ python_min }}
 
