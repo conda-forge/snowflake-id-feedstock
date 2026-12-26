@@ -28,7 +28,7 @@ tests:
         - ${{ python_min }}.*
         - "*"
       imports:
-        - snowflake
+        - snowflake_id
       pip_check: true
 
 about:
